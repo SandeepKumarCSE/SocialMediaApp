@@ -65,6 +65,7 @@ export const createPost = asyncHandler(async (req, res, next) => {
 
     res.status(201).json(new ApiResponse(201, 'Post created successfully', populatedPost));
   } catch (error) {
+    console.error("Post creation error:", error);
     next(new ApiError(500, 'Failed to create post'));
   }
 });

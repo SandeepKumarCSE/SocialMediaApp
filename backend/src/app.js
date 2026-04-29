@@ -36,4 +36,16 @@ app.use("/api/saves", saves);
 app.use("/api/user", userRoute);
 app.use("/api/story", storyRoute);
 
+app.use((err, req, res, next) => {
+  console.error("Global Error Handler caught:", err);
+  if (err.message || err.stack) {
+    console.error(err.stack);
+  }
+  res.status(err.statusCode || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+    error: err
+  });
+});
+
 export {app}
